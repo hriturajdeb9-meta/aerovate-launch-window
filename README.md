@@ -1,117 +1,131 @@
 # Aerovate: Launch Window
 
-**A physics-based rocket trajectory game that runs in your browser.**
-Choose a launch angle and engine power, read the wind, clear obstacles and land the rocket on the target pad. Live force vectors and flight telemetry show the physics as it happens.
+**A physics-based rocket launch game that runs in your browser.**
+Pick a mission in Mission Control, build your launch vehicle by choosing propellant and single or two-stage, then set the launch angle and propellant load. Fly through wind and around obstacles, and land on the target pad. Stage separation, live force vectors, a flight event log and telemetry graphs show the physics as it happens.
 
 **▶ Play it live:** https://hriturajdeb9-meta.github.io/aerovate-launch-window/
 **Author:** Hrituraj Deb
 
-![Gameplay demo: aiming by drag, a landing on Mission 1, then a flight under the storm on Mission 4](screenshots/demo.gif)
+![Gameplay demo: Mission Control, building a two-stage Kerosene/LOX rocket, launch with stage separation, and a landing on Mission 4](screenshots/demo.gif)
 
-<sub>Demo: drag to aim and launch on Mission 1, then a flight under the storm cell on Mission 4. The recording skips ahead from Mission 1 to Mission 4.</sub>
-
-![Title screen](screenshots/title.png)
+<sub>Demo (real time): choose Mission 4 and a two-stage Kerosene/LOX rocket in Mission Control, drag to aim, count down, separate the stages and land on the pad.</sub>
 
 ## The game
 
-Every mission works the same way. Your rocket sits on the launch pad with a target pad somewhere downrange. You set **two numbers**:
+**1. Mission Control.** Choose any of the six missions. Each card shows a mini map of the course, the wind, the obstacles, the pad size, a difficulty rating and your best score. Then configure the **launch vehicle**:
 
-- **Launch angle** (30°–85°): the direction the rocket flies while its engine burns.
-- **Engine power** (20–100%): how long the engine burns. More power means more speed, height and distance.
+| Propellant | Character | Thrust | Burn time |
+|---|---|---|---|
+| **Solid (APCP)** | Huge kick, short burn, heavy smoke | ×1.35 | ×0.70 |
+| **Kerosene / LOX** | Balanced all-rounder | ×1.00 | ×1.00 |
+| **Hydrogen / LOX** | Gentle push, longest and most efficient burn | ×0.80 | ×1.55 |
 
-Then you launch and watch. Thrust pushes the rocket, gravity pulls it back down and air drag slows it. **Wind** helps or works against you, depending on which way it blows. Land on the green pad to score. Miss, and your path stays on screen as a dashed ghost so you can see how far off you were and correct.
+You also choose **single stage** or **two-stage**. A two-stage rocket splits its propellant 60/40. When the first stage burns out it **separates**, and the spent booster tumbles back to the ground. After a short coast the lighter upper stage ignites and burns **prograde**, along its direction of travel. Mission Control shows the vehicle's liftoff thrust-to-weight ratio, total burn time and ideal Δv for each setup.
 
-There are **six missions**, each harder than the last, and you have **3 rockets per mission**:
+![Mission Control](screenshots/mission-control.png)
+
+**2. The launch pad.** Set the **launch angle** (30°–85°) and **propellant load** (20–100%), which decides how long the engines burn. Launch, and a short **T-minus countdown** runs before liftoff. The rocket rides a launch rail, then flies free. Thrust pushes it, gravity pulls it down, air drag slows it, and **wind** helps or works against you.
+
+**3. Land on the pad.** You get 3 rockets per attempt. A miss leaves your path on screen as a dashed ghost so you can correct. Run out of rockets and you get a fresh set for the same mission. Land to score, then go to the next mission or back to Mission Control to try another vehicle.
 
 | # | Mission | Challenge |
 |---|---------|-----------|
 | 1 | First Flight | Calm air, wide pad. Learn the controls. |
-| 2 | Headwind | The wind pushes back, so you need more power. |
+| 2 | Headwind | The wind pushes back, so you need more propellant. |
 | 3 | The Tower | A tall service tower stands in the way. |
 | 4 | Storm Cell | A floating no-fly zone. Go under it or over it, with a tailwind. |
 | 5 | Needle | Thread the gap between a storm and a tower, into a headwind. |
 | 6 | Ridge Line | Two ridges, a strong tailwind and a narrow pad. |
 
-![In flight with live force vectors](screenshots/flight.png)
+![Stage separation in flight](screenshots/staging.png)
 
 ## Theme: inspired by Aerovate
 
-The game is built around **Aerovate**, a two-day rocket building, simulation and launching workshop. Its theme shapes every part of the game:
+The game is built around **Aerovate**, a two-day rocket building, simulation and launching workshop. All three parts of that workshop appear in the game:
 
-- **Objective:** a launch-and-recovery mission. The rocket has to come down on a pad, not just fly far, so you have to plan the whole trajectory.
-- **Gameplay:** you plan the flight the way a launch team does, by choosing the launch angle and the engine burn, checking the wind, and adjusting after each flight.
-- **Simulation:** the flight is a real (simplified) physics simulation of thrust, gravity, drag and wind. The force vectors and telemetry graph show it, the way a simulation session would.
-- **Setting:** a night-time launch site with a gantry, service towers, ridges and storm no-fly zones.
+- **Building:** in Mission Control's vehicle builder you choose propellant and staging, and see each vehicle's thrust-to-weight ratio, burn time and Δv. Each setup flies a differently shaped trajectory.
+- **Simulation:** every flight is a physics simulation of thrust, gravity, quadratic drag, wind, a launch rail and staging. The force vectors, event log and telemetry graph show what is happening.
+- **Launching:** a countdown, then liftoff from a rail beside a launch gantry. The flight is narrated like a real launch: LIFTOFF, MAX-Q, MECO, STAGE SEPARATION, STAGE 2 IGNITION, SECO, APOGEE, TOUCHDOWN.
+- **Objective:** a launch-and-recovery mission. The rocket has to come down on a pad, not just fly far.
 
 ## Features
 
+**Rocket engineering**
+- Three propellants with different thrust and burn profiles, each with its own flame and exhaust: a smoky solid motor, an orange kerosene flame, and a pale blue hydrogen flame with shock diamonds and steam.
+- Single or two-stage vehicles with real **stage separation**. The spent booster falls away under gravity and drag, tumbling and crashing to the ground, and the upper stage ignites and burns prograde.
+- Vehicle stats in Mission Control: liftoff T/W, total burn time and ideal Δv.
+
 **Flight visualisation**
-- **Live force vectors** on the rocket: thrust (T), gravity (g), drag (D) and velocity (v). They change size and direction as the flight goes on. Press `V` to toggle them.
-- **Live telemetry graph** plotting altitude and speed against time.
-- **Apogee marker** at the highest point of every flight.
-- **Mission report** after each flight: max altitude, top speed, flight time, range and landing accuracy.
-- **Ghost trails** of your earlier attempts on the same mission.
-- **Aim guide**: the angle arc, a power-length aim line and a short dotted preview of the start of the path. The preview comes from the same physics as the real flight, but shows only the first moments, so you still have to judge the rest.
+- **Flight event log** with T+ timestamps: LIFTOFF, MAX-Q, MECO, STAGE SEPARATION, STAGE 2 IGNITION, SECO, APOGEE, TOUCHDOWN or IMPACT.
+- **Live force vectors** on the rocket: thrust (T), gravity (g), drag (D) and velocity (v). Press `V` to toggle them.
+- **Live telemetry graph** of altitude and speed, with flight events marked on the time axis.
+- **Max-Q, staging and apogee markers** drawn on the flight path.
+- **Live readouts**: altitude, speed, **Mach number**, range and engine status (stage burn, staging, coasting).
+- **Mission report** after each flight: max altitude, top speed, flight time, range, accuracy and the vehicle used.
+- **Ghost trails** of your earlier attempts, and an **aim guide** that shows the angle arc, a load-length aim line and a short preview of the start of the path, computed with the real physics.
 
 **Look and feel**
 - Sharp graphics on high-DPI and Retina screens.
 - Night sky with twinkling stars, shooting stars, nebula glow, a ringed planet and layered mountains.
-- Glowing engine flame, exhaust sparks, and smoke that drifts with the wind.
-- Wind streaks across the sky that show wind direction and strength.
-- Blinking tower beacons, chasing landing-pad lights, pulsing storm cells with lightning.
-- Screen shake on launch and impact, mission intro banners, and fireworks when you finish.
-- Synthesised sound for the engine rumble, landing chime and explosion, made with the Web Audio API (no audio files). Press `M` to mute.
+- Smoke that drifts with the wind, and wind streaks that show its direction and strength.
+- Blinking beacons, chasing landing-pad lights, and pulsing storm cells with lightning.
+- Countdown, screen shake, mission banners, and fireworks when every mission is complete.
+- Synthesised sound for the engine rumble, countdown beeps, landing chime and explosion, made with the Web Audio API (no audio files). Press `M` to mute.
 
-**Controls**
-- **Mouse / touch:** drag anywhere in the sky to aim. The direction from the pad sets the angle and the distance sets the power. Release to launch, or tap **LAUNCH**. Touch uses the same pointer events. It was tested in a phone emulator held sideways, where the game scales to fit the screen.
-- **Keyboard:** arrow keys or WASD. Holding a key speeds up the change, and holding Shift slows it for fine adjustment.
+**Progress**
+- A best score is saved for each mission. Your total score is the sum of your mission bests, so you can replay any mission with a different vehicle to improve it.
+- Bests and your vehicle choice are saved in the browser.
 
-![Mission report](screenshots/report.png)
+![Mission report with flight event log](screenshots/report.png)
 
 ## Controls
 
-| Input | Action |
-| --- | --- |
-| Drag in the sky, then release | Aim and launch |
-| `←` `→` or `A` `D` | Raise / lower the launch angle |
-| `↑` `↓` or `W` `S` | More / less engine power |
-| `Shift` (hold) | Fine adjustment |
-| `Space` / `Enter` / LAUNCH button | Launch, continue |
-| `V` | Show / hide force vectors |
-| `M` | Sound on / off |
-| `R` | Restart from mission 1 |
+| Where | Input | Action |
+| --- | --- | --- |
+| Mission Control | Click a card, or `1`–`6` / arrow keys | Choose a mission |
+| Mission Control | Click, or `P` | Choose propellant |
+| Mission Control | Click, or `S` | Single or two-stage |
+| Mission Control | **PROCEED TO LAUNCH PAD**, or `Enter` | Go to the pad |
+| Launch pad | Drag in the sky, then release | Aim and launch (works with touch) |
+| Launch pad | `←` `→` or `A` `D` | Launch angle |
+| Launch pad | `↑` `↓` or `W` `S` | Propellant load |
+| Launch pad | `Shift` (hold) | Fine adjustment |
+| Launch pad | `Space` / `Enter` / **LAUNCH** | Launch (with countdown) |
+| Pad / report | `Esc`, or click the mission card | Back to Mission Control |
+| Pad / report | `R` | Retry the mission with fresh rockets |
+| Anywhere | `V` / `M` | Force vectors / sound on or off |
 
 ## Scoring
 
-- Landing on the pad scores **50 points, plus up to 50 more for accuracy**. A landing dead centre earns all 100.
+- Landing on the pad scores **50 points, plus up to 50 for accuracy**. A landing dead centre earns all 100.
 - Landing on your **first try** adds a **+25 bonus**.
-- If you run out of rockets on a mission, the run ends. Your best score is saved in the browser.
+- Each mission keeps its **best** score, and the **total** is the sum of all six mission bests.
 
 ## How the physics works
 
-All the flight physics is in [`physics.js`](physics.js). On every step, 120 times a second, the game adds up three accelerations:
+All the flight physics is in [`physics.js`](physics.js), which contains no drawing code. On every step, 120 times a second:
 
-1. **Thrust** pushes along the rocket's nose while there is fuel. Engine power sets the burn time, 0.48–1.2 s.
+1. **Thrust** pushes along the nose while the active stage has fuel. Propellant type and load set the thrust and burn time.
 2. **Gravity** pulls straight down with a constant strength.
-3. **Air drag** grows with the square of airspeed: `a = −k · |v_air| · v_air`. `v_air` is the velocity **relative to the wind**. That is how wind enters the model, and why a headwind shortens the flight and a tailwind stretches it.
+3. **Air drag** grows with the square of airspeed: `a = −k · |v_air| · v_air`. `v_air` is the velocity **relative to the wind**, which is how wind enters the model.
+4. **Launch rail:** for the first 22 px of travel, motion is constrained along the launch angle.
+5. **Staging:** when stage 1 burns out, the event is logged (MECO and separation). The rocket coasts for 0.15 s, then stage 2 ignites. The upper stage is lighter, so the same engine gives it 1.3× the acceleration, and it burns prograde. While stage 1 burns, guidance holds the launch angle. With the engine off, the nose follows the velocity vector.
 
-Velocity and position are then updated with **semi-implicit Euler integration**. While the engine burns, guidance holds the launch angle. After burnout, the nose turns into the airflow and follows the velocity vector, the way fins keep a real rocket pointed forward.
+Velocity and position are updated with **semi-implicit Euler integration** on a **fixed timestep**, separate from the screen's frame rate, so flights are identical on 60 Hz and 144 Hz displays.
 
-The game loop runs physics on a **fixed timestep**, separate from the screen's frame rate. That keeps flights identical on 60 Hz and 144 Hz displays.
-
-![Storm Cell mission](screenshots/storm.png)
+The game also tracks **Max-Q**, the peak of dynamic pressure (∝ airspeed²), and **apogee**, where vertical velocity changes sign.
 
 ## Project structure
 
 ```
 index.html      page and controls bar
-style.css       page layout
-physics.js      flight model (thrust, gravity, drag, wind), no drawing code
+style.css       page layout (fits the game to any screen at 16:9)
+physics.js      flight model: propellants, staging, launch rail, thrust, gravity, drag, wind
 levels.js       the six missions and the collision check
 audio.js        synthesised sound effects (Web Audio API)
-game.js         game states, input, scoring, particles and all rendering
-test/sim.js     automated check that every mission can be won
-screenshots/    images used in this README
+game.js         Mission Control, game states, input, scoring, particles and all rendering
+test/sim.js     automated check that every mission can be won with every vehicle
+screenshots/    images and demo GIF used in this README
 ```
 
 ## Prerequisites
@@ -138,35 +152,40 @@ python3 -m http.server 8000
 
 ## Verification
 
-**1. Automated level test.** `test/sim.js` tries every angle and power setting on every mission, using the **same physics code as the game**. It confirms that each mission can be won and that difficulty rises from mission to mission:
+**1. Automated mission × vehicle test.** `test/sim.js` tries every angle (30–85°) and propellant load (20–100%) for **every mission and every vehicle setup**: 3 propellants × single or two-stage, so 36 combinations. It uses the same physics code as the game:
 
 ```bash
 node test/sim.js
 ```
 
-Expected output:
+Expected output, where each number is how many angle/load settings win that mission with that vehicle:
 
 ```
-Level 1 First Flight: 651 winning settings e.g. 30°/90%, 54°/62%
-Level 2 Headwind: 350 winning settings e.g. 33°/99%, 50°/87%
-Level 3 The Tower: 55 winning settings e.g. 61°/90%, 64°/96%
-Level 4 Storm Cell: 206 winning settings e.g. 31°/98%, 45°/71%
-Level 5 Needle: 33 winning settings e.g. 58°/79%, 62°/85%
-Level 6 Ridge Line: 11 winning settings e.g. 60°/98%, 63°/98%
-PASS: every level is winnable
+Mission              SOLID-1     SOLID-2   KEROLOX-1   KEROLOX-2  HYDROLOX-1  HYDROLOX-2
+1 First Flight           599         656         597         724         585         764
+2 Headwind               343         431         358         386         382         411
+3 The Tower               96         106          76          76         103          65
+4 Storm Cell             150         227         159         265         183         295
+5 Needle                  32          15          33          15          27           7
+6 Ridge Line              32          56          16          28          55          33
+PASS: every mission is winnable with every vehicle setup
 ```
 
-**2. Browser playthrough.** The game was run in Chrome from a clean clone of this repository, with no console errors. These were checked:
-- the title screen, mission banner, and aiming by mouse drag, keyboard and the LAUNCH button
-- a landing on the pad with the mission report, a miss with the ghost trail and rocket count, and a collision with an obstacle
-- moving to the next mission, game over after 3 misses, the victory screen, and restart with `R`
-- the `V` vector toggle and `M` sound toggle
+**2. Browser playthrough.** A scripted run in Chrome, from a clean clone of this repository, checked the following with no console errors:
+- title screen, then Mission Control: choosing missions, propellant and stages by mouse and by keyboard
+- going to the pad, a mission banner, the countdown and launch
+- a two-stage flight logging LIFTOFF, MECO, STAGE SEPARATION, STAGE 2 IGNITION, SECO, MAX-Q and APOGEE
+- a landing with the mission report and a new mission best; a miss with the ghost trail; a collision with a tower
+- rockets refilling after 3 misses; `R` retry; `Esc` back to Mission Control
+- winning all six missions, then the victory screen; bests and vehicle choice kept after a page reload
+- the `V` and `M` toggles
 - tap and drag in a phone emulator (landscape), where the whole game fits on screen
 
 **3. Check it yourself in under a minute:**
-1. Open the live link (or `index.html`) and press Space.
-2. Use the arrow keys to set **54°** and **62%** (hold Shift for fine steps), then press Space. The rocket should land on the pad and the mission report should appear.
-3. Press Space for Mission 2, then press `R`. The game should restart at Mission 1 with the score reset.
+1. Open the live link (or `index.html`) and press Space to open Mission Control.
+2. Keep **Mission 01**, **Kerosene / LOX** and **single stage**, then press Enter.
+3. Leave the angle at **52°**. Press `↑` (hold Shift for fine steps) until the load reads **62%**, then press Space. After the countdown the rocket should land on the pad and the mission report should appear.
+4. Press Esc, choose **two-stage**, go to the pad and launch. The flight events panel should show **MECO, STAGE SEPARATION and STAGE 2 IGNITION**, and the booster should fall away.
 
 ## Tech stack
 
@@ -174,15 +193,16 @@ Plain **HTML5 Canvas, CSS and JavaScript**, with the **Web Audio API** for sound
 
 ## Known limitations
 
-- The physics is simplified 2D: constant gravity, no mass loss as fuel burns, no lift, and constant wind (no gusts).
-- HUD units (1 px = 2 m) are chosen for feel, not real-world accuracy.
-- Collisions are checked at the rocket's centre point, not its full outline.
+- The physics is a simplified 2D model. Gravity is constant, there is no lift and no change of air density with altitude, and wind is constant (no gusts).
+- Rocket mass doesn't decrease as fuel burns. The extra kick of an upper stage is modelled as a fixed thrust multiplier (×1.3), not with the rocket equation.
+- Propellant numbers are tuned for gameplay. They reflect the real character of each propellant (solid gives high thrust, hydrogen/LOX is the most efficient) but are not real engine data.
+- HUD units (1 px = 2 m) are chosen for feel, not real-world accuracy. Collisions are checked at the rocket's centre point.
 - On phones the HUD text is small and the keyboard hints are hidden. Landscape works best, and touch was tested only in an emulator, not on a real device.
-- Sound starts only after your first click or key press, because browsers block audio before the player interacts. It hasn't been tested on every browser.
+- Sound starts only after your first click or key press, because browsers block audio before the player interacts.
 
 ## Ideas for the future
 
-In-flight fin steering with a limited fuel budget, mass that drops as fuel burns (the rocket equation), wind gusts, a level editor, and an online leaderboard.
+Mass that drops as fuel burns (the full rocket equation), altitude-dependent air density, in-flight fin steering, wind gusts, a level editor and an online leaderboard.
 
 ## Credits
 
