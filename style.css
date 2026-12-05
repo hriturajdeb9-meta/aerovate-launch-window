@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #02040c;
+  color: #aab3cf;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  width: min(960px, 100vw);
+  padding: 12px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;          /* keeps the 16:9 ratio when the window is narrow */
+  border: 1px solid #1b2a55;
+  border-radius: 8px;
+}
+
+.controls {
+  text-align: center;
+  font-size: 14px;
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  margin: 0 1px;
+  border: 1px solid #3a4466;
+  border-radius: 4px;
+  background: #0d1430;
+  color: #e8ecf5;
+  font-family: ui-monospace, monospace;
+}

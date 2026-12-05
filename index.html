@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aerovate: Launch Window</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <canvas id="game" width="960" height="540" aria-label="Aerovate rocket trajectory game"></canvas>
+    <p class="controls">
+      <kbd>←</kbd><kbd>→</kbd> angle &nbsp; <kbd>↑</kbd><kbd>↓</kbd> power &nbsp;
+      <kbd>Shift</kbd> fine control &nbsp; <kbd>Space</kbd> launch / continue &nbsp; <kbd>R</kbd> restart
+    </p>
+  </main>
+  <script src="physics.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
