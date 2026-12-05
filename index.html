@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aerovate: Launch Window, a physics-based rocket trajectory game. Set your angle and power, beat the wind and land on the pad.">
+  <meta name="description" content="Aerovate: Launch Window, a physics-based rocket trajectory game. Configure propellant and staging, set angle and propellant load, beat the wind and land on the pad.">
   <title>Aerovate: Launch Window</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -11,14 +11,16 @@
   <main>
     <canvas id="game" width="960" height="540" aria-label="Aerovate rocket trajectory game"></canvas>
     <p class="controls">
+      <span><b>Mission Control:</b> click a mission, propellant and stages, or <kbd>1</kbd>–<kbd>6</kbd> <kbd>P</kbd> <kbd>S</kbd></span>
       <span><b>Drag</b> in the sky to aim, release to launch</span>
       <span><kbd>←</kbd><kbd>→</kbd> angle</span>
-      <span><kbd>↑</kbd><kbd>↓</kbd> power</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> propellant load</span>
       <span><kbd>Shift</kbd> fine</span>
       <span><kbd>Space</kbd> launch</span>
+      <span><kbd>Esc</kbd> Mission Control</span>
+      <span><kbd>R</kbd> retry mission</span>
       <span><kbd>V</kbd> force vectors</span>
       <span><kbd>M</kbd> sound</span>
-      <span><kbd>R</kbd> restart</span>
     </p>
   </main>
   <script src="physics.js"></script>
