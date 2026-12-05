@@ -168,6 +168,7 @@ Mission              SOLID-1     SOLID-2   KEROLOX-1   KEROLOX-2  HYDROLOX-1  HY
 4 Storm Cell             150         227         159         265         183         295
 5 Needle                  32          15          33          15          27           7
 6 Ridge Line              32          56          16          28          55          33
+(numbers = winning angle/power settings for that mission and vehicle)
 PASS: every mission is winnable with every vehicle setup
 ```
 
