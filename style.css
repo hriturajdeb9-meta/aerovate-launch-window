@@ -20,12 +20,18 @@ canvas {
   width: 100%;
   height: auto;          /* keeps the 16:9 ratio when the window is narrow */
   border: 1px solid #1b2a55;
-  border-radius: 8px;
+  border-radius: 12px;
+  box-shadow: 0 0 60px rgba(90, 120, 255, 0.15);
+  touch-action: none;    /* dragging to aim should not scroll the page */
+  cursor: crosshair;
 }
 
 .controls {
-  text-align: center;
-  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  font-size: 13px;
 }
 
 kbd {
