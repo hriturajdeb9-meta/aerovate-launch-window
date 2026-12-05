@@ -11,14 +11,18 @@ body {
 }
 
 main {
-  width: min(960px, 100vw);
+  width: min(984px, 100vw);
   padding: 12px;
 }
 
 canvas {
   display: block;
-  width: 100%;
-  height: auto;          /* keeps the 16:9 ratio when the window is narrow */
+  margin: 0 auto;
+  /* Fit the window both ways while keeping 16:9: never wider than the page,
+     never taller than the screen (matters on phones held sideways). */
+  width: min(100%, calc((100vh - 24px) * 16 / 9));
+  width: min(100%, calc((100dvh - 24px) * 16 / 9));
+  height: auto;
   border: 1px solid #1b2a55;
   border-radius: 12px;
   box-shadow: 0 0 60px rgba(90, 120, 255, 0.15);
@@ -43,4 +47,14 @@ kbd {
   background: #0d1430;
   color: #e8ecf5;
   font-family: ui-monospace, monospace;
+}
+
+/* Short screens (phones in landscape): give the game all the height. */
+@media (max-height: 520px) {
+  main { padding: 4px; }
+  canvas {
+    width: min(100%, calc((100vh - 8px) * 16 / 9));
+    width: min(100%, calc((100dvh - 8px) * 16 / 9));
+  }
+  .controls { display: none; }
 }
