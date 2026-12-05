@@ -1,5 +1,6 @@
 // levels.js — level layouts for Aerovate: Launch Window.
 //
+// stars   : difficulty shown in Mission Control (1–5)
 // target  : x position (px) of the centre of the landing pad
 // width   : landing pad width (px) — smaller is harder
 // wind    : horizontal wind speed in px/s (negative = headwind, blowing left)
@@ -12,31 +13,31 @@ const LAUNCH_X = 90;
 
 const LEVELS = [
   {
-    name: 'First Flight',
+    name: 'First Flight', stars: 1,
     brief: 'Calm skies. Land on the green pad.',
     target: 520, width: 100, wind: 0,
     obstacles: [],
   },
   {
-    name: 'Headwind',
+    name: 'Headwind', stars: 2,
     brief: 'Wind is pushing back. Aim long.',
     target: 650, width: 80, wind: -60,
     obstacles: [],
   },
   {
-    name: 'The Tower',
+    name: 'The Tower', stars: 3,
     brief: 'Clear the service tower.',
     target: 700, width: 70, wind: 0,
     obstacles: [{ kind: 'tower', x: 400, y: 280, w: 40, h: 200 }],
   },
   {
-    name: 'Storm Cell',
+    name: 'Storm Cell', stars: 3,
     brief: 'Fly under or over the storm. Tailwind!',
     target: 600, width: 60, wind: 50,
     obstacles: [{ kind: 'storm', x: 290, y: 190, w: 120, h: 150 }],
   },
   {
-    name: 'Needle',
+    name: 'Needle', stars: 4,
     brief: 'Thread the gap. Gusty headwind.',
     target: 560, width: 45, wind: -80,
     obstacles: [
@@ -45,7 +46,7 @@ const LEVELS = [
     ],
   },
   {
-    name: 'Ridge Line',
+    name: 'Ridge Line', stars: 5,
     brief: 'Two ridges and a strong tailwind.',
     target: 820, width: 60, wind: 70,
     obstacles: [

@@ -1,11 +1,12 @@
-// test/sim.js — checks every level can be won, using the same physics as the game.
+// test/sim.js — checks every mission can be won with EVERY vehicle setup
+// (each propellant, single- and two-stage), using the same physics as the game.
 // Run with:  node test/sim.js
-const { createRocket, stepRocket, PHYS } = require('../physics.js');
+const { createRocket, stepRocket, PHYS, PROPELLANTS } = require('../physics.js');
 const { GROUND_Y, LAUNCH_X, LEVELS, hitsObstacle } = require('../levels.js');
 
 // Returns 'hit' | 'miss' | 'crash' | 'lost' for one launch.
-function fly(level, angle, power) {
-  const r = createRocket(LAUNCH_X, GROUND_Y, angle, power);
+function fly(level, angle, power, config) {
+  const r = createRocket(LAUNCH_X, GROUND_Y, angle, power, config);
   while (r.t < 30) {
     stepRocket(r, level.wind);
     if (hitsObstacle(r.x, r.y, level.obstacles)) return 'crash';
@@ -17,15 +18,25 @@ function fly(level, angle, power) {
   return 'lost';
 }
 
+const configs = [];
+for (const propellant of Object.keys(PROPELLANTS))
+  for (const stages of [1, 2]) configs.push({ propellant, stages });
+
 let ok = true;
+const header = 'Mission'.padEnd(16) + configs.map(c => `${PROPELLANTS[c.propellant].short}-${c.stages}`.padStart(12)).join('');
+console.log(header);
 LEVELS.forEach((lv, i) => {
-  const wins = [];
-  for (let a = PHYS.minAngle; a <= PHYS.maxAngle; a++)
-    for (let p = 20; p <= 100; p++)
-      if (fly(lv, a, p) === 'hit') wins.push(`${a}°/${p}%`);
-  console.log(`Level ${i + 1} ${lv.name}: ${wins.length} winning settings` +
-    (wins.length ? ` e.g. ${wins[0]}, ${wins[Math.floor(wins.length / 2)]}` : ''));
-  if (!wins.length) ok = false;
+  let row = `${i + 1} ${lv.name}`.padEnd(16);
+  for (const cfg of configs) {
+    let wins = 0, example = '';
+    for (let a = PHYS.minAngle; a <= PHYS.maxAngle; a++)
+      for (let p = 20; p <= 100; p++)
+        if (fly(lv, a, p, cfg) === 'hit') { wins++; if (!example) example = `${a}/${p}`; }
+    if (!wins) ok = false;
+    row += String(wins).padStart(12);
+  }
+  console.log(row);
 });
-console.log(ok ? 'PASS: every level is winnable' : 'FAIL: some level cannot be won');
+console.log('(numbers = winning angle/power settings for that mission and vehicle)');
+console.log(ok ? 'PASS: every mission is winnable with every vehicle setup' : 'FAIL: some mission/vehicle pair cannot be won');
 process.exit(ok ? 0 : 1);
