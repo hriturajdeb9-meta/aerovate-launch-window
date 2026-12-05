@@ -4,6 +4,11 @@
 Choose a launch angle and engine power, read the wind, clear obstacles and land the rocket on the target pad. Live force vectors and flight telemetry show the physics as it happens.
 
 **▶ Play it live:** https://hriturajdeb9-meta.github.io/aerovate-launch-window/
+**Author:** Hrituraj Deb
+
+![Gameplay demo: aiming by drag, a landing on Mission 1, then a flight under the storm on Mission 4](screenshots/demo.gif)
+
+<sub>Demo: drag to aim and launch on Mission 1, then a flight under the storm cell on Mission 4. The recording skips ahead from Mission 1 to Mission 4.</sub>
 
 ![Title screen](screenshots/title.png)
 
@@ -29,6 +34,15 @@ There are **six missions**, each harder than the last, and you have **3 rockets 
 
 ![In flight with live force vectors](screenshots/flight.png)
 
+## Theme: inspired by Aerovate
+
+The game is built around **Aerovate**, a two-day rocket building, simulation and launching workshop. Its theme shapes every part of the game:
+
+- **Objective:** a launch-and-recovery mission. The rocket has to come down on a pad, not just fly far, so you have to plan the whole trajectory.
+- **Gameplay:** you plan the flight the way a launch team does, by choosing the launch angle and the engine burn, checking the wind, and adjusting after each flight.
+- **Simulation:** the flight is a real (simplified) physics simulation of thrust, gravity, drag and wind. The force vectors and telemetry graph show it, the way a simulation session would.
+- **Setting:** a night-time launch site with a gantry, service towers, ridges and storm no-fly zones.
+
 ## Features
 
 **Flight visualisation**
@@ -49,7 +63,7 @@ There are **six missions**, each harder than the last, and you have **3 rockets 
 - Synthesised sound for the engine rumble, landing chime and explosion, made with the Web Audio API (no audio files). Press `M` to mute.
 
 **Controls**
-- **Mouse / touch:** drag anywhere in the sky to aim. The direction from the pad sets the angle and the distance sets the power. Release to launch, or tap **LAUNCH**. Works on phones and tablets.
+- **Mouse / touch:** drag anywhere in the sky to aim. The direction from the pad sets the angle and the distance sets the power. Release to launch, or tap **LAUNCH**. Touch uses the same pointer events. It was tested in a phone emulator held sideways, where the game scales to fit the screen.
 - **Keyboard:** arrow keys or WASD. Holding a key speeds up the change, and holding Shift slows it for fine adjustment.
 
 ![Mission report](screenshots/report.png)
@@ -100,9 +114,15 @@ test/sim.js     automated check that every mission can be won
 screenshots/    images used in this README
 ```
 
-## Run it locally
+## Prerequisites
 
-You only need a modern browser. No install or build step is required.
+- A modern web browser (Chrome, Edge, Firefox or Safari).
+- Optional: Python 3, to serve the folder locally instead of opening the file.
+- Optional: Node.js 18+, only for running the automated test.
+
+**Dependencies:** none. There are no npm packages, libraries, CDNs, build step or external assets, so there is nothing to install.
+
+## Run it locally
 
 ```bash
 git clone https://github.com/hriturajdeb9-meta/aerovate-launch-window.git
@@ -116,17 +136,37 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-## Testing
+## Verification
 
-`test/sim.js` tries every angle and power setting on every mission, using the **same physics code as the game**. It confirms that each mission can be won and that difficulty rises from mission to mission. It needs Node.js 18 or newer:
+**1. Automated level test.** `test/sim.js` tries every angle and power setting on every mission, using the **same physics code as the game**. It confirms that each mission can be won and that difficulty rises from mission to mission:
 
 ```bash
 node test/sim.js
 ```
 
-Expected result: `PASS: every level is winnable`. Mission 1 has 651 winning settings and the final mission has 11.
+Expected output:
 
-I also played through by hand and checked aiming with mouse and keyboard, launch, landing, misses, collisions, the out-of-range case, mission progress, game over, victory, restart, and the vector and sound toggles.
+```
+Level 1 First Flight: 651 winning settings e.g. 30°/90%, 54°/62%
+Level 2 Headwind: 350 winning settings e.g. 33°/99%, 50°/87%
+Level 3 The Tower: 55 winning settings e.g. 61°/90%, 64°/96%
+Level 4 Storm Cell: 206 winning settings e.g. 31°/98%, 45°/71%
+Level 5 Needle: 33 winning settings e.g. 58°/79%, 62°/85%
+Level 6 Ridge Line: 11 winning settings e.g. 60°/98%, 63°/98%
+PASS: every level is winnable
+```
+
+**2. Browser playthrough.** The game was run in Chrome from a clean clone of this repository, with no console errors. These were checked:
+- the title screen, mission banner, and aiming by mouse drag, keyboard and the LAUNCH button
+- a landing on the pad with the mission report, a miss with the ghost trail and rocket count, and a collision with an obstacle
+- moving to the next mission, game over after 3 misses, the victory screen, and restart with `R`
+- the `V` vector toggle and `M` sound toggle
+- tap and drag in a phone emulator (landscape), where the whole game fits on screen
+
+**3. Check it yourself in under a minute:**
+1. Open the live link (or `index.html`) and press Space.
+2. Use the arrow keys to set **54°** and **62%** (hold Shift for fine steps), then press Space. The rocket should land on the pad and the mission report should appear.
+3. Press Space for Mission 2, then press `R`. The game should restart at Mission 1 with the score reset.
 
 ## Tech stack
 
@@ -137,7 +177,8 @@ Plain **HTML5 Canvas, CSS and JavaScript**, with the **Web Audio API** for sound
 - The physics is simplified 2D: constant gravity, no mass loss as fuel burns, no lift, and constant wind (no gusts).
 - HUD units (1 px = 2 m) are chosen for feel, not real-world accuracy.
 - Collisions are checked at the rocket's centre point, not its full outline.
-- On very small phone screens the HUD text gets small. Landscape works best.
+- On phones the HUD text is small and the keyboard hints are hidden. Landscape works best, and touch was tested only in an emulator, not on a real device.
+- Sound starts only after your first click or key press, because browsers block audio before the player interacts. It hasn't been tested on every browser.
 
 ## Ideas for the future
 
@@ -146,9 +187,15 @@ In-flight fin steering with a limited fuel budget, mass that drops as fuel burns
 ## Credits
 
 - Made by **Hrituraj Deb**.
-- All code, graphics and sounds are original. Graphics are drawn with the Canvas API and sounds are synthesised in code. No external assets, libraries or fonts are used.
+- All code, graphics and sounds are original. Graphics are drawn with the Canvas API and sounds are synthesised with the Web Audio API. No external assets, libraries, images, audio files or web fonts are used; text uses the device's own system font.
+- The screenshots and demo GIF were captured from the game itself.
 - Developed with help from Claude (an AI assistant) for code structure, visual polish and physics tuning.
 
----
+## Project info
 
-<sub>Built as a Round 1 submission for VIT Stellar's Web & Tech recruitment (event-themed game, inspired by the Aerovate rocketry workshop).</sub>
+| | |
+|---|---|
+| **Author** | Hrituraj Deb |
+| **Task** | Task 3: Build an event-themed game (theme: Aerovate) |
+| **Context** | VIT Stellar, Web & Tech recruitment, Round 1 |
+| **Live demo** | https://hriturajdeb9-meta.github.io/aerovate-launch-window/ |
